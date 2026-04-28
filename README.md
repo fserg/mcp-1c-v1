@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/fserg-mcp-1c-v1-badge.png)](https://mseep.ai/app/fserg-mcp-1c-v1)
+
 # MCP сервер с RAG описанием структуры конфигурации 1С
 
 Демонстрация запуска и использования на Youtube:
