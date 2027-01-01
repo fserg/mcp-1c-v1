@@ -7,7 +7,7 @@ import requests
 from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, Prefetch, FusionQuery, Fusion
 from typing import Dict, Any, List, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from config import (
     QDRANT_HOST, QDRANT_PORT, COLLECTION_NAME, EMBEDDING_SERVICE_URL,
@@ -49,6 +49,9 @@ class SearchRequest(BaseModel):
 
 class SearchRequestMCP(BaseModel):
     """Модель запроса для поиска в документации 1С"""
+    # Опечатка в имени параметра должна быть ошибкой, а не поиском без фильтра
+    model_config = ConfigDict(extra="forbid")
+
     query: str = Field(
         description="Наименование объекта конфигурации или часть его имени для поиска в документации 1С",
         min_length=1,
