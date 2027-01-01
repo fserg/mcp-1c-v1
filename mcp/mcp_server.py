@@ -1,4 +1,5 @@
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 from fastmcp.server.dependencies import get_http_headers
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -171,7 +172,8 @@ def search_1c_documentation(search_params: SearchRequestMCP) -> str:
 
         # Проверяем, что коллекция существует
         if not qdrant_client.collection_exists(collection_name):
-            return f"Ошибка: коллекция '{collection_name}' не существует в Qdrant."
+            raise ToolError(
+                f"Ошибка: коллекция '{collection_name}' не существует в Qdrant.")
 
         use_multivector = True
         results = rag_search(
@@ -204,8 +206,10 @@ def search_1c_documentation(search_params: SearchRequestMCP) -> str:
 
         return "\n".join(formatted_results)
 
+    except ToolError:
+        raise
     except Exception as e:
-        return f"Ошибка при поиске в документации 1С: {str(e)}"
+        raise ToolError(f"Ошибка при поиске в документации 1С: {str(e)}") from e
 
 
 @mcp.custom_route("/", methods=["GET"])
